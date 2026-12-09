@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3ee" />
+    <title>CHIMERA voice · TenorFlow</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="assets/chimera/pitch-editor.css" />
+  </head>
+  <body data-page="chimera">
+    <header>
+      <div class="shell top">
+        <a href="index.html" class="wordmark"><img src="assets/icon.png" width="34" height="34" alt="" />TenorFlow</a>
+        <nav aria-label="Pages">
+          <a href="index.html">TenorFlow</a
+          ><a href="chimera.html" aria-current="page">CHIMERA</a
+          ><button
+            id="guide-open"
+            class="guide-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="guide"
+          >
+            Guide
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <div>
+          <h1>CHIMERA voice</h1>
+          <p>Shape a physical vocal tract or speak one gesture at a time.</p>
+        </div>
+        <span class="audio-status" id="audio-state" role="status"
+          >Sound off</span
+        >
+      </div>
+      <div class="layout">
+        <div class="column">
+          <section class="head-panel">
+            <div class="head-top">
+              <h2>Vocal tract</h2>
+              <span id="head-status" role="status">Loading anatomy…</span>
+            </div>
+            <canvas
+              id="head"
+              aria-label="Interactive CHIMERA head with tongue, jaw, lip and soft palate handles"
+            ></canvas>
+            <div class="head-key">
+              <span>Tongue</span><span>Jaw</span><span>Lips</span
+              ><span>Soft palate</span>
+            </div>
+          </section>
+          <section id="speech-panel" class="card" hidden>
+            <h2>Speech sequence</h2>
+            <p class="speech-tip">
+              Pinch, then open to speak the next word. Spread your fingers for
+              more volume.
+            </p>
+            <label for="speech-text">English words or Mandarin characters</label
+            ><textarea rows="2" id="speech-text" maxlength="1000">
+Hello from TenorFlow.</textarea
+            >
+            <div class="switch-row grouping">
+              <label for="speech-grouping">Mandarin grouping</label>
+              <select id="speech-grouping">
+                <option value="words">By word</option>
+                <option value="characters">By character</option>
+              </select>
+            </div>
+            <div class="sequence-actions">
+              <button id="prepare">Prepare text</button
+              ><button id="rewind">Restart sequence</button>
+            </div>
+            <p class="note pitch-help">
+              Select a character or word to edit its pitch curve. The Hz field sets the base pitch for the word.
+            </p>
+            <div id="tokens" aria-label="Prepared sequence"></div>
+            <p class="note" id="sequence-status" role="status">
+              Prepare the text to begin.
+            </p>
+            <section id="pitch-editor" aria-labelledby="pitch-heading" hidden>
+              <div class="pitch-heading">
+                <h3 id="pitch-heading">Pitch curve · <span id="pitch-symbol"></span></h3>
+                <output id="pitch-value"></output>
+              </div>
+              <div class="pitch-chart">
+                <div class="pitch-scale" aria-hidden="true"><span data-semitones="12"></span><span data-semitones="0"></span><span data-semitones="-12"></span></div>
+                <div id="pitch-plot" role="group" aria-label="Pitch automation points" aria-describedby="pitch-instructions">
+                  <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+                    <path id="pitch-natural"></path><path id="pitch-edited"></path>
+                  </svg>
+                  <div id="pitch-points"></div>
+                </div>
+                <div class="pitch-time" aria-hidden="true"><span>0 ms</span><span id="pitch-end"></span></div>
+              </div>
+              <div class="pitch-tools">
+                <button type="button" id="pitch-add">Add point</button>
+                <button type="button" id="pitch-remove">Remove point</button>
+                <button type="button" id="pitch-reset">Reset curve</button>
+              </div>
+              <p id="pitch-instructions" class="note">Drag points to change pitch and timing, or use the arrow keys. The dashed line shows the original pitch.</p>
+            </section>
+          </section>
+        </div>
+        <aside class="column">
+          <section class="card modes">
+            <h2>Mode</h2>
+            <div class="mode-switch" role="group" aria-label="Performance mode">
+              <button id="mode-play" aria-pressed="true">Play</button
+              ><button id="mode-speak" aria-pressed="false">Speak</button>
+            </div>
+          </section>
+          <section class="card performance">
+            <h2>Performance</h2>
+            <div class="transport">
+              <button class="primary" id="button-dsp" aria-pressed="false">
+                Enable sound</button
+              ><button id="hold" class="hold">
+                Hold to play <kbd>Space</kbd>
+              </button>
+            </div>
+            <label class="latch"
+              ><input id="latch" type="checkbox" /> Sustain note</label
+            >
+            <p id="audio-error" class="feedback" role="alert"></p>
+            <div class="slider" data-play-only>
+              <label for="pitch">Pitch</label
+              ><output id="pitch-out" for="pitch">150</output
+              ><input
+                type="range"
+                id="pitch"
+                min="20"
+                max="500"
+                step="0.1"
+                value="150"
+              />
+            </div>
+            <div class="slider">
+              <label for="volume">Volume</label
+              ><output id="volume-out" for="volume">55</output
+              ><input
+                type="range"
+                id="volume"
+                min="0"
+                max="100"
+                step="1"
+                value="55"
+              />
+            </div>
+            <div class="switch-row" data-play-only>
+              <label for="toggleVoice">Voices</label
+              ><select id="toggleVoice">
+                <option value="1">Monophonic</option>
+                <option value="8">Polyphonic · 8 voices</option>
+              </select>
+            </div>
+            <label class="latch" data-play-only
+              ><input id="head-vibrato" type="checkbox" /> Second-hand
+              vibrato</label
+            >
+          </section>
+          <section class="card hand-control">
+            <h2>Hand control</h2>
+            <div class="camera-view">
+              <video id="webcam" muted playsinline autoplay></video
+              ><canvas id="landmarks"></canvas>
+              <div class="camera-placeholder">Camera preview</div>
+            </div>
+            <div class="camera-controls">
+              <button id="webcamButton" aria-pressed="false">
+                Enable camera</button
+              ><output id="camera-state" role="status">Camera off</output>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <dialog id="guide" class="guide-dialog" aria-labelledby="guide-title">
+        <div class="guide-heading">
+          <h2 id="guide-title">Quick guide</h2>
+          <form method="dialog">
+            <button type="submit" aria-label="Close guide" autofocus>×</button>
+          </form>
+        </div>
+        <ol>
+          <li>
+            In Play, hold Space or drag a colored handle to play and reshape the
+            tract in the live cross-section.
+          </li>
+          <li>
+            In Speak, enter English words or Mandarin characters, then choose
+            Prepare text. Select a character or word to edit its pitch curve, or change the base pitch in Hz. The outlined word is next.
+          </li>
+          <li>
+            Enable the camera and bring thumb and index finger together to arm
+            it. Open once to start the next word. Pinch again to rearm while the
+            word finishes. An early reopening starts the following word
+            immediately.
+          </li>
+          <li>
+            Finger spacing controls volume. In Play, raise your fingertip for a
+            higher pitch. In Speak, each word uses its prepared pitch. You can
+            also tap Space or the play pad once per word.
+          </li>
+        </ol>
+      </dialog>
+    </main>
+    <script src="assets/chimera/studio.js"></script>
+  </body>
+</html>

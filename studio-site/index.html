@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#46f3fc" />
+    <title>TenorFlow</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="vendor/faust-ui/index.css" />
+    <link rel="stylesheet" href="assets/tenorflow.css" />
+  </head>
+  <body data-page="instrument">
+    <header class="first-header">
+      <div class="first-shell first-top">
+        <h1>
+          <a href="index.html"
+            ><img
+              src="assets/icon.png"
+              width="62"
+              height="62"
+              alt=""
+            />TenorFlow</a
+          >
+        </h1>
+        <nav aria-label="Pages">
+          <a href="index.html" aria-current="page">TenorFlow</a
+          ><a href="chimera.html">CHIMERA</a
+          ><button
+            id="guide-open"
+            class="guide-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="guide"
+          >
+            Guide
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="first-shell first-main">
+      <div class="instrument-bar">
+        <div class="sound-switch">
+          <button id="button-dsp" aria-pressed="false">Enable sound</button
+          ><span class="audio-status" id="audio-state" role="status"
+            >Sound off</span
+          >
+        </div>
+        <div class="midi-input">
+          <button id="midi-connect">Connect MIDI</button
+          ><select
+            id="select-midi-input"
+            aria-label="MIDI input device"
+            hidden
+          ></select>
+          <label for="toggleVoice"
+            >Voices
+            <select id="toggleVoice">
+              <option value="1">Monophonic</option>
+              <option value="8">Polyphonic · 8 voices</option>
+            </select></label
+          >
+          <output id="midi-state" role="status"></output>
+        </div>
+      </div>
+      <p id="audio-error" class="feedback" role="alert"></p>
+      <div class="instrument-layout">
+        <section class="synth-section" aria-labelledby="synth-title">
+          <h2 id="synth-title">Faust synthesizer</h2>
+          <div id="div-faust-ui"></div>
+        </section>
+        <div class="playing-surface">
+          <section class="vowel-section" aria-labelledby="vowels-title">
+            <div class="vowel-title">
+              <h2 id="vowels-title">Vowel chart</h2>
+              <output id="vowel-read">/i/</output>
+            </div>
+            <div class="slider">
+              <label for="time-slider">Vowel change time</label
+              ><output id="time-slider-out" for="time-slider">1.00 s</output
+              ><input
+                type="range"
+                id="time-slider"
+                min="0"
+                max="5"
+                step="0.05"
+                value="1"
+              />
+            </div>
+            <div class="vowel-stage">
+              <div id="vowel" class="trapezoid">
+                <div class="chart-paper" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+                <span class="chart-label" style="--x: 97; --y: -27"
+                  >Close | Front</span
+                ><span class="chart-label" style="--x: 480; --y: -27">Mid</span
+                ><span class="chart-label" style="--x: 906; --y: -27">Back</span
+                ><span class="chart-label" style="--x: 239; --y: 174"
+                  >Close-mid</span
+                ><span class="chart-label" style="--x: 394; --y: 374"
+                  >Open-mid</span
+                ><span class="chart-label" style="--x: 534; --y: 574"
+                  >Open</span
+                >
+                <div class="vowel-pair" style="--x: 2; --y: 20">
+                  <button
+                    type="button"
+                    id="i-button"
+                    data-vowel="i"
+                    aria-pressed="true"
+                  >
+                    i</button
+                  ><button
+                    type="button"
+                    id="y-button"
+                    data-vowel="y"
+                    aria-pressed="false"
+                  >
+                    y
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 476; --y: 20">
+                  <button
+                    type="button"
+                    id="ɨ-button"
+                    data-vowel="ɨ"
+                    aria-pressed="false"
+                  >
+                    ɨ</button
+                  ><button
+                    type="button"
+                    id="ʉ-button"
+                    data-vowel="ʉ"
+                    aria-pressed="false"
+                  >
+                    ʉ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 947; --y: 20">
+                  <button
+                    type="button"
+                    id="w-button"
+                    data-vowel="w"
+                    aria-pressed="false"
+                  >
+                    w</button
+                  ><button
+                    type="button"
+                    id="u-button"
+                    data-vowel="u"
+                    aria-pressed="false"
+                  >
+                    u
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 164; --y: 224">
+                  <button
+                    type="button"
+                    id="e-button"
+                    data-vowel="e"
+                    aria-pressed="false"
+                  >
+                    e</button
+                  ><button
+                    type="button"
+                    id="ø-button"
+                    data-vowel="ø"
+                    aria-pressed="false"
+                  >
+                    ø
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 548; --y: 224">
+                  <button
+                    type="button"
+                    id="ɘ-button"
+                    data-vowel="ɘ"
+                    aria-pressed="false"
+                  >
+                    ɘ</button
+                  ><button
+                    type="button"
+                    id="ɵ-button"
+                    data-vowel="ɵ"
+                    aria-pressed="false"
+                  >
+                    ɵ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 942; --y: 224">
+                  <button
+                    type="button"
+                    id="ɤ-button"
+                    data-vowel="ɤ"
+                    aria-pressed="false"
+                  >
+                    ɤ</button
+                  ><button
+                    type="button"
+                    id="o-button"
+                    data-vowel="o"
+                    aria-pressed="false"
+                  >
+                    o
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 592; --y: 314">
+                  <button
+                    type="button"
+                    id="ə-button"
+                    data-vowel="ə"
+                    aria-pressed="false"
+                  >
+                    ə
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 328; --y: 424">
+                  <button
+                    type="button"
+                    id="ɛ-button"
+                    data-vowel="ɛ"
+                    aria-pressed="false"
+                  >
+                    ɛ</button
+                  ><button
+                    type="button"
+                    id="œ-button"
+                    data-vowel="œ"
+                    aria-pressed="false"
+                  >
+                    œ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 617; --y: 424">
+                  <button
+                    type="button"
+                    id="ɜ-button"
+                    data-vowel="ɜ"
+                    aria-pressed="false"
+                  >
+                    ɜ</button
+                  ><button
+                    type="button"
+                    id="ɞ-button"
+                    data-vowel="ɞ"
+                    aria-pressed="false"
+                  >
+                    ɞ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 922; --y: 424">
+                  <button
+                    type="button"
+                    id="ʌ-button"
+                    data-vowel="ʌ"
+                    aria-pressed="false"
+                  >
+                    ʌ</button
+                  ><button
+                    type="button"
+                    id="ɔ-button"
+                    data-vowel="ɔ"
+                    aria-pressed="false"
+                  >
+                    ɔ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 393; --y: 544">
+                  <button
+                    type="button"
+                    id="æ-button"
+                    data-vowel="æ"
+                    aria-pressed="false"
+                  >
+                    æ
+                  </button>
+                </div>
+                <div
+                  class="vowel-pair near-open-central"
+                  style="--x: 637; --y: 484"
+                >
+                  <button
+                    type="button"
+                    id="ɐ-button"
+                    data-vowel="ɐ"
+                    aria-pressed="false"
+                  >
+                    ɐ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 474; --y: 624">
+                  <button
+                    type="button"
+                    id="aa-button"
+                    data-vowel="aa"
+                    aria-pressed="false"
+                  >
+                    aa</button
+                  ><button
+                    type="button"
+                    id="ɶ-button"
+                    data-vowel="ɶ"
+                    aria-pressed="false"
+                  >
+                    ɶ
+                  </button>
+                </div>
+                <div class="vowel-pair" style="--x: 902; --y: 624">
+                  <button
+                    type="button"
+                    id="a-button"
+                    data-vowel="a"
+                    aria-pressed="false"
+                  >
+                    a</button
+                  ><button
+                    type="button"
+                    id="ɒ-button"
+                    data-vowel="ɒ"
+                    aria-pressed="false"
+                  >
+                    ɒ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="first-camera" aria-label="Hand tracking camera">
+          <div class="camera-controls">
+            <button id="webcamButton" aria-pressed="false">Enable camera</button
+            ><output id="camera-state" role="status">Camera off</output>
+          </div>
+          <div class="camera-view">
+            <video id="webcam" muted autoplay playsinline></video
+            ><canvas id="landmarks"></canvas
+            ><span class="camera-placeholder">Camera preview</span>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="guide" class="guide-dialog" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <h2 id="guide-title">Quick guide</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Close guide" autofocus>×</button>
+        </form>
+      </div>
+      <ol>
+        <li>
+          Select a vowel and enable sound. Hold <kbd>Space</kbd> to play, or
+          switch on <strong>gate</strong> in the red Faust panel to sustain the
+          note.
+        </li>
+        <li>
+          Enable the camera. Pinch your thumb and index finger, then open them
+          to play. Raise your index finger for higher pitch and spread your
+          fingers for more volume. With <strong>Vibrato</strong> on, spread the
+          thumb and index finger of your second hand for faster vibrato and
+          raise that hand above your playing hand for deeper vibrato.
+        </li>
+        <li>
+          Choose <strong>Connect MIDI</strong> and select your keyboard. Set
+          <strong>Voices</strong> to <strong>Polyphonic · 8 voices</strong>
+          to play chords of up to eight notes.
+        </li>
+        <li>
+          Use the transition slider for vowel slides. Use the red Faust panel to
+          edit the seven formants, voice source, vibrato, or envelope.
+        </li>
+        <li>
+          Use the buttons on a connected gamepad to switch vowels while you play.
+        </li>
+      </ol>
+    </dialog>
+    <script src="assets/faust-runtime.js"></script>
+    <script src="assets/voices.js"></script>
+    <script src="assets/studio.js"></script>
+  </body>
+</html>

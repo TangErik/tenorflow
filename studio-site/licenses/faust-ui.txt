@@ -1,0 +1,9 @@
+Faust UI, @shren/faust-ui 1.1.9
+Author: Fr0stbyteR
+License: GPL-3.0-or-later (see GPL-3.0.txt)
+Source: https://github.com/Fr0stbyteR/faust-ui
+
+The renderer, custom stylesheet and source maps in vendor/faust-ui come from the
+original TenorFlow distribution. In this presentation copy, the knob text-entry
+handler commits the typed value. src/faust-panel.js connects the renderer to the
+bundled Faust descriptor and DSP and adapts its sizing.

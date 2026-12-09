@@ -1,0 +1,437 @@
+body[data-page="instrument"] {
+  --blue: #087ade;
+  --ink: #102c3f;
+  --muted: #25445a;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #46f3fc radial-gradient(circle, #50a7ff 0%, #46f3fc 100%);
+}
+.first-shell {
+  width: min(1450px, calc(100% - 56px));
+  margin: auto;
+}
+.first-header {
+  border-bottom: 1px solid #266d8b40;
+}
+.first-top,
+.first-top h1 a,
+.instrument-bar,
+.sound-switch,
+.instrument-bar label,
+.midi-input,
+.vowel-title {
+  display: flex;
+  align-items: center;
+}
+.first-top {
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+.first-top h1 {
+  font:
+    bold italic clamp(32px, 3.2vw, 49px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.first-top h1 a {
+  gap: 4px;
+  text-decoration: none;
+  color: #12364a;
+}
+.first-top h1 img {
+  object-fit: contain;
+}
+.first-top nav a,
+.first-top nav .guide-trigger {
+  color: #173b4c;
+}
+.first-top nav a[aria-current="page"] {
+  background: #f5fdff;
+  color: #13416a;
+}
+.first-main {
+  padding: 9px 0 10px;
+}
+.instrument-bar {
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 12px;
+}
+.instrument-bar label,
+.midi-input,
+.sound-switch {
+  gap: 8px;
+}
+.instrument-bar label {
+  font-size: 14px;
+  font-weight: bold;
+}
+.instrument-bar select {
+  padding: 5px 10px;
+  font-size: 14px;
+  background: #f5fbff;
+  border: 1px solid #91c7e7;
+}
+.instrument-bar button {
+  background: linear-gradient(90deg, #3697ff, #66b2ff);
+  border: 1px solid #b3ddff;
+  border-radius: 6px;
+  color: #102f52;
+  box-shadow: 0 2px 5px #17416b24;
+}
+.instrument-bar button {
+  padding: 5px 14px;
+}
+#button-dsp[aria-pressed="true"] {
+  background: #145d9e;
+  color: white;
+}
+#midi-state {
+  font-size: 13px;
+}
+#audio-state:before {
+  background: #526c7a;
+}
+#audio-state.on:before {
+  background: #16864e;
+}
+.instrument-layout {
+  display: grid;
+  grid-template-columns: minmax(245px, 0.93fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(16px, 2.6vw, 40px);
+  align-items: start;
+}
+.instrument-layout h2 {
+  font-size: clamp(17px, 1.5vw, 23px);
+  letter-spacing: -0.035em;
+}
+.synth-section,
+.playing-surface {
+  min-width: 0;
+}
+.synth-section h2 {
+  margin: 0 0 10px;
+}
+.synth-section {
+  grid-area: 1 / 1;
+  width: min(100%, max(245px, calc((100svh - 180px) / 1.7)));
+}
+.playing-surface {
+  grid-area: 1 / 2 / 3 / 3;
+}
+#div-faust-ui {
+  overflow: clip;
+  width: 100%;
+  position: relative;
+}
+/* Give the visible red group a place in the grid's normal flow. */
+#div-faust-ui > .faust-ui-root {
+  height: auto !important;
+}
+#div-faust-ui > .faust-ui-root > .faust-ui-group {
+  position: relative;
+  top: 0 !important;
+}
+#div-faust-ui .faust-ui-component input {
+  font-family: Arial, sans-serif;
+}
+#div-faust-ui .faust-ui-component:focus-visible {
+  outline: 2px solid #112d5a;
+  outline-offset: -2px;
+}
+.vowel-title {
+  justify-content: space-between;
+}
+#vowel-read {
+  font:
+    bold italic 25px Georgia,
+    serif;
+}
+.vowel-section > .slider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 12px;
+}
+.vowel-section > .slider label {
+  font-weight: 600;
+}
+.vowel-section > .slider input {
+  flex: 1;
+  max-width: 300px;
+  min-width: 40px;
+  order: 1;
+}
+.vowel-section > .slider output {
+  order: 2;
+}
+.vowel-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 83fr) minmax(0, 4fr);
+  container-type: inline-size;
+}
+.trapezoid {
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: end;
+  width: min(100%, max(400px, calc((100svh - 300px) * 1.6)));
+  margin-block: clamp(30px, 4.5cqw, 44px) clamp(27px, 4.4cqw, 42px);
+  position: relative;
+  aspect-ratio: 960 / 600;
+  container-type: inline-size;
+}
+.chart-paper {
+  position: absolute;
+  inset: 0;
+  background: #f1f7b5;
+  /* The original CSS border has a 480px left inset and a 60px right inset. */
+  clip-path: polygon(0 0, 100% 0, 93.75% 100%, 50% 100%);
+}
+.chart-paper i {
+  position: absolute;
+  width: 100%;
+  height: clamp(1px, 0.18cqw, 2px);
+  background: #172029;
+}
+.chart-paper i:nth-child(1) {
+  top: calc(100% / 3);
+}
+.chart-paper i:nth-child(2) {
+  top: calc(200% / 3);
+}
+.chart-paper i:nth-child(3) {
+  inset: 0;
+  height: 100%;
+  clip-path: polygon(48.85% 0, 49.1% 0, 72.05% 100%, 71.8% 100%);
+}
+.chart-label,
+.vowel-pair {
+  position: absolute;
+  left: calc(var(--x) * 100% / 960);
+  top: calc(var(--y) * 100% / 600);
+  transform: translate(-50%, -50%);
+}
+.chart-label {
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: clamp(11px, 1.75cqw, 19px);
+  font-weight: bold;
+  letter-spacing: 0.055em;
+  padding: 0.35em 0.7em;
+  color: #333;
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 7px;
+  box-shadow: 3px 4px 8px #153b5b29;
+}
+.vowel-pair {
+  display: flex;
+  gap: clamp(2px, 0.35cqw, 5px);
+}
+.vowel-pair button {
+  min-width: 0;
+  width: clamp(26px, 4.8cqw, 49px);
+  height: clamp(26px, 4.6cqw, 47px);
+  padding: 0;
+  line-height: 1;
+  font-size: clamp(17px, 2.65cqw, 26px);
+  font-weight: 650;
+  color: #fff;
+  text-shadow: 0 1px 2px #285b85;
+  background: linear-gradient(90deg, #70b1f6, #7dbafc);
+  border: 2px solid #bbdbfd;
+  border-radius: clamp(6px, 1cqw, 11px);
+  box-shadow: 0 3px 6px #12385840;
+}
+.vowel-pair button:hover {
+  background: #96cfff;
+}
+.vowel-pair button[aria-pressed="true"] {
+  color: #fff;
+  background: #1669ab;
+  border-color: #fff;
+}
+.first-camera {
+  grid-area: 1 / 2;
+  z-index: 1;
+  justify-self: start;
+  align-self: end;
+  width: min(330px, 32%, max(170px, 34svh));
+  position: relative;
+  container: camera / inline-size;
+}
+.first-camera .camera-view {
+  height: auto;
+  aspect-ratio: 430 / 330;
+  background: rgba(240, 252, 255, 0.3);
+  border: 1px solid #599fcc;
+}
+.first-camera .camera-controls {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 6px;
+  justify-content: flex-start;
+}
+@container camera (max-width: 255px) {
+  #camera-state {
+    position: absolute;
+    z-index: 1;
+    bottom: 6px;
+    left: 6px;
+    max-width: calc(100% - 12px);
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #effaffeb;
+  }
+}
+@container (max-width: 620px) {
+  .chart-label {
+    margin-top: -4px;
+  }
+}
+#webcamButton {
+  background: #6200ee;
+  color: white;
+  border: 0;
+  padding: 6px 13px;
+  border-radius: 5px;
+}
+@media (max-width: 850px) {
+  .first-shell {
+    width: calc(100% - 28px);
+  }
+}
+@media (max-width: 740px) {
+  .instrument-layout {
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px 16px;
+  }
+  .playing-surface {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .synth-section {
+    grid-area: 2 / 1;
+    width: 100%;
+  }
+  .first-camera {
+    grid-area: 2 / 2;
+    width: min(300px, 100%);
+  }
+  .trapezoid {
+    width: 100%;
+  }
+  .first-top {
+    min-height: 64px;
+  }
+  .first-top h1 img {
+    width: 46px;
+    height: 46px;
+  }
+}
+@media (max-width: 520px) {
+  .instrument-layout {
+    grid-template-columns: minmax(245px, 1.72fr) minmax(0, 1fr);
+    column-gap: 9px;
+  }
+  .vowel-stage {
+    grid-template-columns: 8fr 87fr 5fr;
+  }
+  #webcamButton {
+    max-width: 100%;
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+  .first-shell {
+    width: calc(100% - 20px);
+  }
+  .first-top {
+    gap: 4px;
+  }
+  .first-top h1 {
+    font-size: 28px;
+  }
+  .first-top h1 img {
+    width: 38px;
+    height: 38px;
+  }
+  .first-top nav a,
+  .first-top nav .guide-trigger {
+    font-size: 13px;
+    padding: 5px 6px;
+  }
+  .first-main {
+    padding-top: 10px;
+  }
+  .instrument-bar {
+    gap: 6px 12px;
+    margin-bottom: 12px;
+  }
+  .instrument-bar select,
+  .instrument-bar button {
+    font-size: 13px;
+  }
+  .vowel-section > .slider label {
+    font-size: 13px;
+  }
+  .chart-label {
+    padding: 3px 5px;
+  }
+}
+
+@media (max-width: 460px) {
+  .first-top {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 5px 0;
+  }
+  .first-top nav {
+    margin-left: auto;
+  }
+  .midi-input {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 375px) {
+  .instrument-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .first-camera {
+    grid-area: 2 / 1;
+    width: 72%;
+  }
+  .synth-section {
+    grid-area: 3 / 1;
+  }
+}
+
+@container (max-width: 440px) {
+  .chart-label {
+    margin-top: -10px;
+    font-size: 10px;
+    padding: 2px 4px;
+    letter-spacing: 0.01em;
+  }
+  .chart-label:first-of-type {
+    left: 0;
+    transform: translate(-12%, -50%);
+  }
+  .chart-label:last-of-type {
+    left: 53%;
+  }
+  .vowel-pair {
+    gap: 1px;
+  }
+  .vowel-pair button {
+    width: clamp(20px, 6cqw, 25px);
+    height: clamp(22px, 6cqw, 26px);
+    border-width: 1px;
+  }
+  .near-open-central {
+    top: calc(512 * 100% / 600);
+  }
+  .vowel-pair:has(#æ-button) {
+    margin-left: -4px;
+  }
+}
