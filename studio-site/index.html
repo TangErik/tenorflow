@@ -9,6 +9,14 @@
     <link rel="stylesheet" href="assets/studio.css" />
     <link rel="stylesheet" href="vendor/faust-ui/index.css" />
     <link rel="stylesheet" href="assets/tenorflow.css" />
+    <style>
+      .first-top nav a { white-space: nowrap; }
+      @media (max-width: 560px) {
+        .first-top nav a[aria-current="page"] { display: none; }
+      }
+    </style>
+    <script defer src="assets/faust-runtime.js"></script>
+    <script defer src="assets/studio.js?v=classic-2"></script>
   </head>
   <body data-page="instrument">
     <header class="first-header">
@@ -25,7 +33,7 @@
         </h1>
         <nav aria-label="Pages">
           <a href="index.html" aria-current="page">TenorFlow</a
-          ><a href="chimera.html">CHIMERA</a
+          ><a href="chimera.html">Chimera version</a
           ><button
             id="guide-open"
             class="guide-trigger"
@@ -373,9 +381,9 @@
           Use the buttons on a connected gamepad to switch vowels while you play.
         </li>
       </ol>
+      <p><a href="assets/classic-source.zip" download>Player source</a>
+        · <a href="licenses/legacy-source.zip" download>Original source</a>
+        · <a href="licenses/THIRD-PARTY-NOTICES.txt">Third-party notices</a></p>
     </dialog>
-    <script src="assets/faust-runtime.js"></script>
-    <script src="assets/voices.js"></script>
-    <script src="assets/studio.js"></script>
   </body>
 </html>
