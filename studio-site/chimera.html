@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f3f3ef" />
     <title>TenorFlow · Chimera version</title>
     <link rel="preload" href="assets/planner.wasm" as="fetch" type="application/wasm" crossorigin />
-    <link rel="modulepreload" href="assets/chimera/studio.js?v=pad-1" />
-    <link rel="stylesheet" href="assets/chimera/console.css" />
+    <link rel="modulepreload" href="assets/chimera/studio.js?v=hands-3" />
+    <link rel="stylesheet" href="assets/chimera/console.css?v=hands-3" />
     <link rel="icon" href="assets/icon.png" />
   </head>
   <body data-page="chimera" data-mode="play">
@@ -46,7 +46,6 @@
           <section class="hand-control">
             <div class="head-top">
               <h2><span class="pad-heading">Vowel pad</span><span class="cam-heading">Hand control</span></h2>
-              <span id="vowel-readout" data-play-only></span>
               <output id="camera-state" role="status">Camera off</output>
             </div>
             <div class="camera-view">
@@ -69,6 +68,9 @@
             </div>
             <div class="camera-controls">
               <span class="pad-hint" data-play-only>Drag to play</span>
+              <svg class="vibrato-curve" viewBox="0 0 96 24" aria-hidden="true">
+                <path id="vibrato-line" d="M0 12H96" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
               <button id="webcamButton" aria-pressed="false">Enable camera</button>
             </div>
           </section>
@@ -102,7 +104,6 @@
 
           <div class="switches" data-play-only>
             <label><input id="latch" type="checkbox" /> Sustain note</label>
-            <label><input id="head-vibrato" type="checkbox" /> Second-hand vibrato</label>
           </div>
         </div>
         <section id="speech-panel" class="card" hidden>
@@ -183,12 +184,15 @@ Hello from TenorFlow.</textarea
           </li>
           <li>
             In Play, slide your left index finger across the square on the left
-            of the preview. Its 26 vowels and neutral centre follow the SHCdyna
-            Tongue pad. Move up to close the vowel and right to move the tongue
-            forward. The highlighted symbol is the nearest target. Spread your left thumb to open the jaw and
-            curl your left middle finger to round the lips. With Second-hand
-            vibrato selected, raise your left fingertip above the right one for
-            deeper vibrato.
+            of the preview. Move up to close the vowel and right to move the tongue
+            forward. Move your left thumb away from your index finger to open
+            the lips, or bring them together to narrow the opening. Curl your
+            left middle finger to round the lips.
+          </li>
+          <li>
+            For vibrato, raise your left index finger above your right one.
+            The greater the height difference, the deeper and faster the
+            vibrato. Level your fingers to return to a straight tone.
           </li>
           <li>
             In Speak, pinch and release your right thumb and index finger
@@ -207,6 +211,6 @@ Hello from TenorFlow.</textarea
           · <a href="licenses/GPL-3.0.txt">GPLv3</a></p>
       </dialog>
     </main>
-    <script type="module" src="assets/chimera/studio.js?v=pad-1"></script>
+    <script type="module" src="assets/chimera/studio.js?v=hands-3"></script>
   </body>
 </html>
